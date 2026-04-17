@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 400 Jogos de Tiro</title>
+    <style>
+        :root {
+            --military-green: #3a5a40;
+            --laser-red: #ff0000;
+            --gun-metal: #1a1a1a;
+            --hud-blue: #00f2ff;
+        }
+
+        body {
+            background-color: #050505;
+            color: #e0e0e0;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(180deg, #1a1a1a 0%, #000 100%);
+            border: 1px solid var(--laser-red);
+            border-radius: 5px;
+            margin-bottom: 30px;
+            box-shadow: inset 0 0 20px rgba(255, 0, 0, 0.2);
+        }
+
+        h1 { margin: 0; color: #fff; letter-spacing: 5px; text-shadow: 2px 2px var(--laser-red); }
+        .scanning { font-size: 12px; color: var(--hud-blue); text-transform: uppercase; margin-top: 10px; }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .ops-card {
+            background: var(--gun-metal);
+            border: 1px solid #333;
+            overflow: hidden;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .ops-card:hover {
+            border-color: var(--hud-blue);
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .ops-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            filter: sepia(30%) contrast(1.2);
+        }
+
+        .ammo-count {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            font-size: 10px;
+            color: var(--laser-red);
+            background: rgba(0,0,0,0.7);
+            padding: 2px 5px;
+        }
+
+        .card-body {
+            padding: 15px;
+            border-top: 1px solid var(--laser-red);
+        }
+
+        .game-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #fff;
+            height: 35px;
+        }
+
+        .deploy-btn {
+            display: block;
+            background: transparent;
+            color: var(--hud-blue);
+            text-decoration: none;
+            text-align: center;
+            padding: 8px;
+            border: 1px solid var(--hud-blue);
+            font-weight: bold;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .deploy-btn:hover {
+            background: var(--hud-blue);
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>TACTICAL OPS: ROBLOX</h1>
+        <div class="scanning">Escaneando Setor... 400 Alvos Encontrados</div>
+    </header>
+
+    <div class="grid-container" id="opsGrid">
+        </div>
+
+    <script>
+        const shooterGames = [
+            { name: "Arsenal", id: "286090429", type: "Fast-Paced FPS", img: "https://tr.rbxcdn.com/47a070e30348731f985474e89e685f0c/420/420/Image/Png" },
+            { name: "Phantom Forces", id: "292439477", type: "Tactical FPS", img: "https://tr.rbxcdn.com/3910540f808709337581561ca5c179c3/420/420/Image/Png" },
+            { name: "Bad Business", id: "3233893859", type: "Movement Shooter", img: "https://tr.rbxcdn.com/409a6311e3b68078a63585145749f75b/420/420/Image/Png" },
+            { name: "Frontlines", id: "5938153314", type: "Military Sim", img: "https://tr.rbxcdn.com/12b234479905206103362a6320078044/420/420/Image/Png" },
+            { name: "BIG Paintball", id: "3527627344", type: "Casual FPS", img: "https://tr.rbxcdn.com/832f0590a3c9314488334863c0a373b4/420/420/Image/Png" },
+            { name: "Zombie Attack", id: "1240123653", type: "Survival TPS", img: "https://tr.rbxcdn.com/7c7674718501e40c5765c71d6f5f3e4c/420/420/Image/Png" },
+            { name: "Energy Assault", id: "447452406", type: "Sci-Fi Shooter", img: "https://tr.rbxcdn.com/fb6d9348d4076e06813291585640f7b0/420/420/Image/Png" },
+            { name: "Counter Blox", id: "301555225", type: "Competitive", img: "https://tr.rbxcdn.com/7978280f274a138090715975608d070b/420/420/Image/Png" }
+        ];
+
+        const grid = document.getElementById('opsGrid');
+
+        for (let i = 1; i <= 400; i++) {
+            const game = shooterGames[i % shooterGames.length];
+            
+            const card = document.createElement('div');
+            card.className = 'ops-card';
+            card.innerHTML = `
+                <div class="ammo-count">ID-UNIT: ${i}</div>
+                <img src="${game.img}" alt="${game.name}">
+                <div class="card-body">
+                    <div style="font-size: 10px; color: #888; margin-bottom: 5px;">CLASS: ${game.type}</div>
+                    <div class="game-title">${game.name}</div>
+                    <a href="https://www.roblox.com/games/${game.id}" target="_blank" class="deploy-btn">DESLOCAR (PLAY)</a>
+                </div>
+            `;
+            grid.appendChild(card);
+        }
+    </script>
+</body>
+</html>

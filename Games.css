@@ -1,0 +1,38 @@
+:root { --b: #00d2ff; --g: #39ff14; --p: #bc13fe; --r: #ff0000; --dark: #050505; }
+* { box-sizing: border-box; -webkit-user-select: none; outline: none; }
+body { background: var(--dark); color: #fff; margin: 0; font-family: 'Orbitron', sans-serif; overflow-x: hidden; }
+
+/* AUTH */
+#authScreen { position: fixed; inset: 0; background: #000; z-index: 9999; display: flex; align-items: center; justify-content: center; }
+.auth-card { border: 2px solid var(--b); padding: 40px; text-align: center; box-shadow: 0 0 20px var(--b); width: 300px; }
+.auth-card input { width: 100%; padding: 10px; background: #111; border: 1px solid var(--b); color: #fff; margin-bottom: 20px; text-align: center; }
+.auth-card button { width: 100%; padding: 12px; background: var(--b); border: none; font-weight: bold; cursor: pointer; }
+
+/* NAV & MENU */
+.top-nav { position: fixed; top: 0; width: 100%; height: 70px; background: #000; border-bottom: 2px solid var(--b); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; z-index: 1000; }
+.logo { font-family: 'Press Start 2P'; color: var(--r); font-size: 14px; }
+.action-bar { position: fixed; top: 70px; width: 100%; height: 60px; background: rgba(0,0,0,0.95); display: flex; align-items: center; padding: 0 15px; z-index: 900; border-bottom: 1px solid #222; }
+.fast-links { margin-left: auto; display: flex; gap: 5px; }
+.fast-links button { background: #111; border: 1px solid #333; color: #fff; padding: 6px 10px; border-radius: 4px; font-size: 9px; cursor: pointer; }
+
+#sideMenu { position: fixed; left: -310px; top: 0; width: 280px; height: 100%; background: #080808; border-right: 2px solid var(--b); z-index: 2000; transition: 0.4s; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; }
+#sideMenu.active { left: 0; }
+.cat-head { display: block; padding: 15px; background: #111; margin-top: 8px; cursor: pointer; font-size: 11px; font-weight: bold; border-left: 3px solid var(--b); color: #fff; text-decoration: none; text-transform: uppercase; }
+.btn-exit { margin-top: auto; background: transparent; border: 2px solid var(--r); color: var(--r); padding: 15px; font-family: 'Orbitron'; font-weight: 900; cursor: pointer; margin-bottom: 20px; }
+
+/* CARDS E CARROSSEL */
+.viewport { margin-top: 150px; padding: 20px; }
+.shelf { display: flex; overflow-x: auto; gap: 15px; padding: 15px 5px; scrollbar-width: none; }
+.shelf::-webkit-scrollbar { display: none; }
+.item-card { min-width: 130px; height: 130px; background: #111; border-radius: 12px; border: 2px solid #222; overflow: hidden; display: block; transition: 0.3s; }
+.item-card:hover { transform: scale(1.1); border-color: var(--b); box-shadow: 0 0 20px var(--b); }
+.item-card img { width: 100%; height: 100%; object-fit: cover; }
+
+/* MODAIS */
+.pop-window { position: fixed; top: 140px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 320px; background: #000; border: 2px solid var(--b); border-radius: 10px; display: none; z-index: 5000; padding: 15px; }
+.chat { bottom: 20px; top: auto; right: 20px; left: auto; transform: none; height: 350px; }
+#glass { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; z-index: 1500; }
+
+.neon-b { color: var(--b); text-shadow: 0 0 5px var(--b); }
+.neon-g { color: var(--g); text-shadow: 0 0 5px var(--g); }
+.neon-p { color: var(--p); text-shadow: 0 0 5px var(--p); }

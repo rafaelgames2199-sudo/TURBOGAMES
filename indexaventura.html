@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aventura Roblox - 400 Explorações</title>
+    <style>
+        :root {
+            --adventure-green: #2d6a4f;
+            --gold: #ffb703;
+            --dark: #1a1a1a;
+        }
+
+        body {
+            background-color: #0d1b2a;
+            color: white;
+            font-family: 'Trebuchet MS', sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://tr.rbxcdn.com/974a6311e3b68078a63585145749f75b/420/420/Image/Png');
+            background-size: cover;
+            border-radius: 20px;
+            border: 2px solid var(--gold);
+            margin-bottom: 40px;
+        }
+
+        h1 { color: var(--gold); text-shadow: 2px 2px #000; font-size: 2.5em; margin: 0; }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .adv-card {
+            background: #1b263b;
+            border-radius: 15px;
+            border: 1px solid #415a77;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .adv-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+        }
+
+        .adv-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            filter: saturate(1.2);
+        }
+
+        .content { padding: 15px; text-align: center; flex-grow: 1; }
+
+        .type-label {
+            font-size: 11px;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .game-name { font-size: 16px; font-weight: bold; margin-bottom: 15px; }
+
+        .explore-btn {
+            background: var(--adventure-green);
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            font-weight: bold;
+            border-radius: 0 0 15px 15px;
+            transition: 0.3s;
+        }
+
+        .explore-btn:hover { background: #40916c; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🧭 BUSSOLA DA AVENTURA</h1>
+        <p>400 Destinos Inexplorados no Roblox</p>
+    </header>
+
+    <div class="grid-container" id="adventureGrid">
+        </div>
+
+    <script>
+        const adventureGames = [
+            { name: "Doors 👁️", id: "6516141723", type: "Horror Adventure", img: "https://tr.rbxcdn.com/974a6311e3b68078a63585145749f75b/420/420/Image/Png" },
+            { name: "Livetopia 🌎", id: "6737970321", type: "Exploration", img: "https://tr.rbxcdn.com/7b3227d86f784561081682337775988e/420/420/Image/Png" },
+            { name: "Natural Disaster", id: "188839", type: "Survival", img: "https://tr.rbxcdn.com/12b234479905206103362a6320078044/420/420/Image/Png" },
+            { name: "Piggy 🐷", id: "4616652839", type: "Story Adventure", img: "https://tr.rbxcdn.com/7c7674718501e40c5765c71d6f5f3e4c/420/420/Image/Png" },
+            { name: "Berry Avenue", id: "6707305414", type: "Adventure RP", img: "https://tr.rbxcdn.com/832f0590a3c9314488334863c0a373b4/420/420/Image/Png" },
+            { name: "SharkBite 🦈", id: "734159876", type: "Action Adventure", img: "https://tr.rbxcdn.com/fb6d9348d4076e06813291585640f7b0/420/420/Image/Png" },
+            { name: "Pet Simulator 99", id: "8737899170", type: "Collection Adv", img: "https://tr.rbxcdn.com/7978280f274a138090715975608d070b/420/420/Image/Png" },
+            { name: "BedWars", id: "6872265039", type: "Competitive Adv", img: "https://tr.rbxcdn.com/47a070e30348731f985474e89e685f0c/420/420/Image/Png" }
+        ];
+
+        const grid = document.getElementById('adventureGrid');
+
+        for (let i = 1; i <= 400; i++) {
+            const game = adventureGames[i % adventureGames.length];
+            
+            const card = document.createElement('div');
+            card.className = 'adv-card';
+            card.innerHTML = `
+                <img src="${game.img}" alt="${game.name}">
+                <div class="content">
+                    <span class="type-label">${game.type}</span>
+                    <div class="game-name">${game.name} - Nível ${i}</div>
+                </div>
+                <a href="https://www.roblox.com/games/${game.id}" target="_blank" class="explore-btn">EXPLORAR AGORA</a>
+            `;
+            grid.appendChild(card);
+        }
+    </script>
+</body>
+</html>

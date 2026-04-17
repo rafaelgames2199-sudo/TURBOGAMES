@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Action Hub - 400 Jogos</title>
+    <style>
+        :root {
+            --action-orange: #ff6a00;
+            --danger-yellow: #ffca28;
+            --dark-gray: #121212;
+        }
+
+        body {
+            background-color: var(--dark-gray);
+            color: white;
+            font-family: 'Impact', sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(45deg, #000 0%, #333 100%);
+            border-bottom: 5px solid var(--action-orange);
+            margin-bottom: 30px;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+
+        h1 { color: var(--action-orange); font-size: 3em; margin: 0; -webkit-text-stroke: 1px black; }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .action-card {
+            background: #1e1e1e;
+            border-radius: 4px;
+            border: 1px solid #333;
+            overflow: hidden;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        .action-card:hover {
+            transform: skewX(-2deg) scale(1.05);
+            border-color: var(--danger-yellow);
+            box-shadow: -5px 5px 0px var(--action-orange);
+        }
+
+        .action-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            filter: contrast(1.1);
+        }
+
+        .overlay {
+            padding: 10px;
+            background: rgba(0,0,0,0.8);
+        }
+
+        .mode-tag {
+            font-size: 10px;
+            background: var(--danger-yellow);
+            color: black;
+            padding: 2px 5px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        .game-name {
+            font-family: sans-serif;
+            font-weight: 900;
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .btn-fight {
+            display: block;
+            background: var(--action-orange);
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+        }
+
+        .btn-fight:hover { background: #e65c00; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ZONA DE COMBATE</h1>
+        <p style="font-family: sans-serif; color: var(--danger-yellow);">400 JOGOS DE PURA ADRENALINA</p>
+    </header>
+
+    <div class="grid-container" id="actionGrid">
+        </div>
+
+    <script>
+        const actionGames = [
+            { name: "Arsenal", id: "286090429", tag: "FPS / SHOOTER", img: "https://tr.rbxcdn.com/47a070e30348731f985474e89e685f0c/420/420/Image/Png" },
+            { name: "Combat Warriors", id: "4282985734", tag: "MELEE / BLOOD", img: "https://tr.rbxcdn.com/3910540f808709337581561ca5c179c3/420/420/Image/Png" },
+            { name: "BedWars", id: "6872265039", tag: "BATTLE / PVP", img: "https://tr.rbxcdn.com/7b3227d86f784561081682337775988e/420/420/Image/Png" },
+            { name: "Da Hood", id: "2788229676", tag: "STREET FIGHT", img: "https://tr.rbxcdn.com/12b234479905206103362a6320078044/420/420/Image/Png" },
+            { name: "Strongest Battlegrounds", id: "10449761463", tag: "ANIME FIGHT", img: "https://tr.rbxcdn.com/fb6d9348d4076e06813291585640f7b0/420/420/Image/Png" },
+            { name: "All Star Tower Defense", id: "4996688220", tag: "STRATEGY / WAR", img: "https://tr.rbxcdn.com/409a6311e3b68078a63585145749f75b/420/420/Image/Png" },
+            { name: "Zombie Attack", id: "1240123653", tag: "SURVIVAL / ACTION", img: "https://tr.rbxcdn.com/7c7674718501e40c5765c71d6f5f3e4c/420/420/Image/Png" },
+            { name: "Big Paintball", id: "3527627344", tag: "SHOOTER / FUN", img: "https://tr.rbxcdn.com/832f0590a3c9314488334863c0a373b4/420/420/Image/Png" }
+        ];
+
+        const grid = document.getElementById('actionGrid');
+
+        for (let i = 1; i <= 400; i++) {
+            const game = actionGames[i % actionGames.length];
+            
+            const card = document.createElement('div');
+            card.className = 'action-card';
+            card.innerHTML = `
+                <img src="${game.img}" alt="${game.name}">
+                <div class="overlay">
+                    <span class="mode-tag">${game.tag}</span>
+                    <div class="game-name">${game.name} - Op. ${i}</div>
+                    <a href="https://www.roblox.com/games/${game.id}" target="_blank" class="btn-fight">JOGAR AGORA</a>
+                </div>
+            `;
+            grid.appendChild(card);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPG SS Roblox - 400 Jogos</title>
+    <style>
+        :root {
+            --blood-red: #8a0303;
+            --shadow: #050505;
+            --steel: #b0b0b0;
+            --neon-blue: #00d4ff;
+        }
+
+        body {
+            background-color: var(--shadow);
+            color: white;
+            font-family: 'Verdana', sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(0deg, rgba(0,0,0,1) 0%, rgba(138,3,3,0.4) 100%);
+            border-bottom: 2px solid var(--blood-red);
+            margin-bottom: 40px;
+            border-radius: 0 0 50px 50px;
+        }
+
+        h1 { font-size: 3em; color: white; text-shadow: 0 0 10px var(--blood-red); margin: 0; }
+        .sub { color: var(--steel); letter-spacing: 3px; }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .ss-card {
+            background: #111;
+            border-radius: 5px;
+            border-left: 4px solid var(--blood-red);
+            overflow: hidden;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .ss-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(138, 3, 3, 0.6);
+            z-index: 10;
+        }
+
+        .ss-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            opacity: 0.8;
+            transition: 0.3s;
+        }
+
+        .ss-card:hover img { opacity: 1; }
+
+        .game-info {
+            padding: 15px;
+            background: linear-gradient(to top, #000, transparent);
+        }
+
+        .rank-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--blood-red);
+            color: white;
+            padding: 5px 10px;
+            font-weight: bold;
+            font-size: 12px;
+            border-radius: 3px;
+        }
+
+        .game-title { font-size: 15px; font-weight: bold; margin-bottom: 10px; color: var(--neon-blue); }
+
+        .btn-play {
+            display: block;
+            background: transparent;
+            color: white;
+            text-decoration: none;
+            padding: 8px;
+            text-align: center;
+            border: 1px solid var(--blood-red);
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-play:hover {
+            background: var(--blood-red);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>RPG / SS SELECTION</h1>
+        <p class="sub">SURVIVAL & SYSTEM - 400 GAMES</p>
+    </header>
+
+    <div class="grid-container" id="ssGrid">
+        </div>
+
+    <script>
+        const ssGames = [
+            { name: "Project Slayers", id: "5956785391", rank: "S-RANK", img: "https://tr.rbxcdn.com/409a6311e3b68078a63585145749f75b/420/420/Image/Png" },
+            { name: "Grand Piece Online", id: "1730877806", rank: "SS-RANK", img: "https://tr.rbxcdn.com/fb6d9348d4076e06813291585640f7b0/420/420/Image/Png" },
+            { name: "Deepwoken", id: "4111023553", rank: "GOD-RANK", img: "https://tr.rbxcdn.com/7b3227d86f784561081682337775988e/420/420/Image/Png" },
+            { name: "Rogue Lineage", id: "3016661674", rank: "HARDCORE", img: "https://tr.rbxcdn.com/7c7674718501e40c5765c71d6f5f3e4c/420/420/Image/Png" },
+            { name: "Blox Fruits", id: "2753915549", rank: "MAX-LEVEL", img: "https://tr.rbxcdn.com/fb6d9348d4076e06813291585640f7b0/420/420/Image/Png" },
+            { name: "Anime Dimensions", id: "6938803436", rank: "S-RANK", img: "https://tr.rbxcdn.com/47a070e30348731f985474e89e685f0c/420/420/Image/Png" },
+            { name: "Combat Warriors", id: "4282985734", rank: "PVP-SS", img: "https://tr.rbxcdn.com/3910540f808709337581561ca5c179c3/420/420/Image/Png" },
+            { name: "World // Zero", id: "2727331413", rank: "DUNGEON", img: "https://tr.rbxcdn.com/12b234479905206103362a6320078044/420/420/Image/Png" }
+        ];
+
+        const grid = document.getElementById('ssGrid');
+
+        for (let i = 1; i <= 400; i++) {
+            const game = ssGames[i % ssGames.length];
+            
+            const card = document.createElement('div');
+            card.className = 'ss-card';
+            card.innerHTML = `
+                <div class="rank-tag">${game.rank}</div>
+                <img src="${game.img}" alt="${game.name}">
+                <div class="game-info">
+                    <div class="game-title">${game.name} [V.${i}]</div>
+                    <a href="https://www.roblox.com/games/${game.id}" target="_blank" class="btn-play">INICIAR SISTEMA</a>
+                </div>
+            `;
+            grid.appendChild(card);
+        }
+    </script>
+</body>
+</html>

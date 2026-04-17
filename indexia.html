@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TURBOGAMES ELITE</title>
+    <link rel="stylesheet" href="Games.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body oncontextmenu="return false">
+
+    <div id="authScreen">
+        <div class="auth-card">
+            <h1 class="pixel-font">TURBO GAMES </h1>
+            <input type="text" id="userInput" placeholder="NICKNAME" maxlength="15">
+            <button onclick="initSystem()">START SYSTEM</button>
+        </div>
+    </div>
+
+    <nav class="top-nav">
+        <div class="logo">TURBOGAMES</div>
+        <div id="userDisplay"></div>
+    </nav>
+
+    <div class="action-bar">
+        <div class="trigger" onclick="sideToggle()"><i class="fas fa-bars-staggered"></i></div>
+        <div class="fast-links">
+            <button class="btn-x1" onclick="alert('Buscando Duelo...')">DUELO 1x1</button>
+            <button onclick="popToggle('friendsBox')">AMIGOS</button>
+            <button onclick="popToggle('chatContainer')">CHAT</button>
+            <button onclick="popToggle('searchPanel')">P-AMIGOS</button>
+        </div>
+    </div>
+
+    <aside id="sideMenu">
+        <div class="menu-label">NAVEGAÇÃO</div>
+        <a href="#" class="cat-head"><i class="fas fa-gamepad"></i> MEUS JOGOS</a>
+        <a href="indexantigo.html" class="cat-head"><i class="fas fa-globe"></i> nintendo</a>
+        <a href="indexaventura.html" class="cat-head"><i class="fas fa-mountain-sun"></i> AVENTURA</a>
+        <a href="indexação.html" class="cat-head"><i class="fas fa-hand-fist"></i> AÇÃO</a>
+        <a href="indexluta.html" class="cat-head"><i class="fas fa-shield-halved"></i> LUTA</a>
+        <a href="indexcorrida.html" class="cat-head"><i class="fas fa-car-side"></i> CORRIDA</a>
+        <a href="indextiro.html" class="cat-head"><i class="fas fa-crosshairs"></i> TIRO</a>
+        <a href="indexrpg.html" class="cat-head"><i class="fas fa-dragon"></i> RPG</a>
+        <a href="indexroblox.html" class="cat-head"><i class="fas fa-dragon"></i> Roblox</a>
+       <a href="indexminecraft.html" class="cat-head"><i class="fas fa-cube"></i> MINECRAFT</a>
+        <a href="#" class="cat-head"><i class="fas fa-microchip"></i> .IA</a>
+        <button onclick="exitSystem()" class="btn-exit"><i class="fas fa-sign-out-alt"></i> SAIR DA PÁGINA</button>
+    </aside>
+
+    <main class="viewport">
+        
+        <h2 class="neon-b">DESTAQUES</h2>
+        <div class="shelf" id="shelf1">
+            <a href="https://www.retrogames.cz/play_245-SNES.php" class="item-card">
+                <img src="https://i.supaimg.com/0e0d5d30-c484-4146-b1fe-51a441580933/59a781fa-7278-4481-a629-f14639150dd0.jpg" alt="Jogo 1">
+            </a>
+            <a href="https://www.retrogames.cz/play_895-SNES.php" class="item-card">
+                <img src="https://i.supaimg.com/0e0d5d30-c484-4146-b1fe-51a441580933/6815e706-78e7-4f96-88b5-990fcd44da78.gif" alt="Jogo 2">
+            </a>
+            <a href="https://www.retrogames.cz/play_141-Genesis.php" class="item-card">
+                <img src="https://i.supaimg.com/0e0d5d30-c484-4146-b1fe-51a441580933/46764c83-e501-4d07-821b-2c8f1f5bac64.gif" alt="Jogo 3">
+            </a>
+            <a href="https://www.retrogames.cz/play_142-Genesis.php" class="item-card">
+                <img src="https://i.supaimg.com/0e0d5d30-c484-4146-b1fe-51a441580933/2a41c64a-9679-475c-bc7a-9eb9cf961486.gif" alt="Jogo 4">
+            </a>
+            <a href="https://www.retrogames.cz/play_1612-SNES.php" class="item-card">
+                <img src="https://i.supaimg.com/0e0d5d30-c484-4146-b1fe-51a441580933/15357b1b-8f76-46c0-a84e-de125e666055.gif" alt="Jogo 5">
+            </a>
+                  <a href="https://www.retrogames.cz/play_1277-SNES.php" class="item-card">
+                <img src="https://i.supaimg.com/0e0d5d30-c484-4146-b1fe-51a441580933/53b9b50e-a59e-431f-9551-86cf7f8619bf.gif" alt="Jogo 1">
+            </a>
+            <a href="https://www.retrogames.cz/play_1049-Genesis.php" class="item-card">
+                <img src="https://i.supaimg.com/0e0d5d30-c484-4146-b1fe-51a441580933/a4df881b-4f39-4993-981f-2ea261408353.gif" alt="Jogo 2">
+            </a>
+            <a href="https://www.retrogames.cz/play_250-SNES.php" class="item-card">
+                <img src="https://i.supaimg.com/0e0d5d30-c484-4146-b1fe-51a441580933/150c7e39-9c5e-4b86-8799-3400f022b032.gif" alt="Jogo 3">
+            </a>
+            <a href="https://www.retrogames.cz/play_1237-SegaMS.php" class="item-card">
+                <img src="https://i.supaimg.com/0e0d5d30-c484-4146-b1fe-51a441580933/c6ab0be6-4ae5-4d04-9076-390da3afc894.gif" alt="Jogo 4">
+            </a>
+            <a href="https://www.retrogames.cz/play_1021-SNES.php" class="item-card">
+                <img src="https://i.supaimg.com/0e0d5d30-c484-4146-b1fe-51a441580933/b7e2d623-855c-4205-a755-b06ec7ffd8bb.gif" alt="Jogo 5">
+            </a>
+            </div>
+
+        <h2 class="neon-g">MAIS JOGADOS</h2>
+        <div class="shelf" id="shelf2">
+            <a href="https://shellshock.io/" class="item-card">
+                <img src="https://i.supaimg.com/0e0d5d30-c484-4146-b1fe-51a441580933/dce3ba37-daf3-4ce2-bee3-ee44019a14db.jpg" alt="Jogo 1">
+            </a>
+            <a href="https://www.chess.com/pt-BR" class="item-card">
+                <img src="https://i.supaimg.com/0e0d5d30-c484-4146-b1fe-51a441580933/eeb6ead6-9e92-4bd7-9324-ef4d9a78fc4b.jpg" alt="Jogo 2">
+            </a>
+            <a href="https://www.google.com/amp/s/www.minijogos.com.br/amp/jogo/parkour-extreme" class="item-card">
+                <img src="https://i.supaimg.com/0e0d5d30-c484-4146-b1fe-51a441580933/2c755b53-af10-4e70-8de5-b07467d29b52.jpg" alt="Jogo 3">
+            </a>
+            <a href="https://www.minijogos.com.br/jogo/steal-brainrot-duel" class="item-card">
+                <img src="https://i.supaimg.com/0e0d5d30-c484-4146-b1fe-51a441580933/6dde4813-e67f-48b4-afb6-aeecba26ccd4.jpg" alt="Jogo 4">
+            </a>
+        </div>
+
+        <h2 class="neon-p">.IA</h2>
+        <div class="shelf" id="shelf3">
+            <a href="http://slither.com/io" class="item-card">
+                <img src="https://i.supaimg.com/0e0d5d30-c484-4146-b1fe-51a441580933/11aa46db-123f-4cca-88f5-abe46e6bee74.jpg" alt="Jogo 1">
+            </a>
+            <a href="https://splix.io/" class="item-card">
+                <img src="https://i.supaimg.com/0e0d5d30-c484-4146-b1fe-51a441580933/86c62425-530b-49ae-8d89-849ee0ecadcd.webp" alt="Jogo 2">
+            </a>
+            <a href="https://limax.io/" class="item-card">
+                <img src="https://i.supaimg.com/0e0d5d30-c484-4146-b1fe-51a441580933/a3a2a69e-5f95-4157-9b54-605be91177f2.webp" alt="Jogo 3">
+            </a>
+        </div>
+
+    </main>
+
+    <div id="searchPanel" class="pop-window">
+        <div class="pop-header">P-AMIGOS</div>
+        <input type="text" id="findInput" oninput="runSearch()" placeholder="Buscar...">
+        <div id="searchResults"></div>
+    </div>
+    <div id="friendsBox" class="pop-window">
+        <div class="pop-header">AMIGOS</div>
+        <div id="friendsList"></div>
+    </div>
+    <div id="chatContainer" class="pop-window chat">
+        <div class="pop-header">CHAT GLOBAL</div>
+        <div id="chatFeed"></div>
+        <div class="chat-ctrl">
+            <input type="text" id="chatInput">
+            <button onclick="pushMsg()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <div id="glass" onclick="sideToggle()"></div>
+    <script src="games.js"></script>
+</body>
+</html>
